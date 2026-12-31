@@ -231,7 +231,7 @@ export function Voices() {
       </div>
 
       <div className="quotes">
-        <Quote index={0} />
+        <Quote index={6} />
         <Quote index={2} />
         <Quote index={7} />
       </div>
@@ -242,7 +242,7 @@ export function Voices() {
           <ArrowUpRight size={17} />
         </summary>
         <div className="quotes">
-          {[1, 3, 4, 5, 6].map((i) => (
+          {[0, 1, 3, 4, 5].map((i) => (
             <Quote index={i} key={i} />
           ))}
         </div>

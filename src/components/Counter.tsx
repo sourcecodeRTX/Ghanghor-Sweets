@@ -1,11 +1,13 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import * as Tabs from "@radix-ui/react-tabs";
 import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   MessageCircle,
   Sparkles,
   UtensilsCrossed,
@@ -21,17 +23,44 @@ const galleryMeta: Record<string, { name: string; weight: WeightVariant }> = {
   "gond-laddu": { name: "Gond Laddu", weight: "500g" },
   "malai-cup-pista": { name: "Pista Malai Cup", weight: "500g" },
   "malai-cup-anar": { name: "Anar Malai Cup", weight: "500g" },
+  "kaju-katli": { name: "Silver-Varq Kaju Katli", weight: "500g" },
+  "gulab-jamun": { name: "Gulab Jamun", weight: "500g" },
+  "motichoor-laddu": { name: "Motichoor Laddu", weight: "500g" },
+  rasmalai: { name: "Rasmalai", weight: "500g" },
+  "kalakand-pista": { name: "Pista Kalakand", weight: "500g" },
+  "kesar-barfi": { name: "Kesar Barfi", weight: "500g" },
 };
+
+const defaultGalleryIds = [
+  "gift-box-4row",
+  "gond-laddu",
+  "malai-cup-pista",
+  "malai-cup-anar",
+  "kaju-katli",
+  "gulab-jamun",
+  "motichoor-laddu",
+  "rasmalai",
+  "kalakand-pista",
+  "kesar-barfi",
+];
 
 export function Gallery() {
   const [zoom, set] = useState("");
-  const ids = counter.length
-    ? counter
-    : ["gift-box-4row", "gond-laddu", "malai-cup-pista", "malai-cup-anar"];
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const ids = (counter.length ? counter : defaultGalleryIds).filter(
+    (id) => media[id]?.available,
+  );
+
+  function scrollRail(dir: -1 | 1) {
+    const el = railRef.current;
+    if (!el) return;
+    const step = Math.max(260, Math.round(el.clientWidth * 0.72));
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  }
 
   return (
     <section className="band gallery">
-      <div className="sectionHead">
+      <div className="sectionHead galleryHead">
         <div>
           <p className="kicker">
             {counter.length
@@ -44,42 +73,81 @@ export function Gallery() {
               : "At the Adampur counter"}
           </h2>
         </div>
-        <Link href="/mithai/" className="textlink">
-          Browse all mithai <ArrowRight size={18} />
-        </Link>
+        <div className="galleryActions">
+          <div className="galleryArrows" aria-label="Scroll mithai counter">
+            <button
+              type="button"
+              className="galleryArrowBtn"
+              onClick={() => scrollRail(-1)}
+              aria-label="Scroll left"
+            >
+              <ChevronLeft size={19} />
+            </button>
+            <button
+              type="button"
+              className="galleryArrowBtn"
+              onClick={() => scrollRail(1)}
+              aria-label="Scroll right"
+            >
+              <ChevronRight size={19} />
+            </button>
+          </div>
+          <Link href="/mithai/" className="textlink">
+            Browse all mithai <ArrowRight size={18} />
+          </Link>
+        </div>
       </div>
-      <div className="tiles">
-        {ids.map((id) => {
-          const item = galleryMeta[id] || {
-            name: media[id].caption || media[id].alt,
-            weight: "500g" as WeightVariant,
-          };
-          return (
-            <article key={id} className="tileCard">
-              <button
-                type="button"
-                className="tileImageBtn"
-                onClick={() => set(id)}
-                aria-label={"View " + media[id].alt}
-              >
-                <Photo id={id} />
-              </button>
-              <div className="tileInfo">
-                <div>
-                  <strong>{item.name}</strong>
-                  <span>{item.weight}</span>
+
+      <div className="galleryRailWrap">
+        <div
+          className="tiles tilesScroll"
+          ref={railRef}
+          role="region"
+          aria-label="Mithai counter showcase"
+        >
+          {ids.map((id) => {
+            const item = galleryMeta[id] || {
+              name: media[id].caption || media[id].alt,
+              weight: "500g" as WeightVariant,
+            };
+            return (
+              <article key={id} className="tileCard">
+                <button
+                  type="button"
+                  className="tileImageBtn"
+                  onClick={() => set(id)}
+                  aria-label={"View " + media[id].alt}
+                >
+                  <Photo id={id} />
+                </button>
+                <div className="tileInfo">
+                  <div className="tileText">
+                    <strong>{item.name}</strong>
+                    <span>{item.weight}</span>
+                  </div>
+                  <Add
+                    name={item.name}
+                    weight={item.weight}
+                    compact
+                    label="Add"
+                  />
                 </div>
-                <Add
-                  name={item.name}
-                  weight={item.weight}
-                  compact
-                  label="Add"
-                />
-              </div>
-            </article>
-          );
-        })}
+              </article>
+            );
+          })}
+          <Link href="/mithai/" className="tileCard tileBrowseCard">
+            <span className="tileBrowseIcon" aria-hidden="true">
+              <ArrowRight size={24} />
+            </span>
+            <span className="tileBrowseKicker">{sweets.length}+ sweets &amp; snacks</span>
+            <strong>Browse all mithai</strong>
+            <span className="tileBrowseCta">
+              View full counter <ArrowUpRight size={16} />
+            </span>
+          </Link>
+        </div>
       </div>
+
       {zoom && (
         <Modal
           kind="lightbox"
@@ -232,12 +300,14 @@ export function Ledger({ sweet = false }: { sweet?: boolean }) {
                   </span>
                 </div>
                 <div className="dishCardBody">
-                  <div className="dishCardTop">
-                    <small>Item #{selected.num}</small>
-                    <span>{selected.group}</span>
+                  <div className="dishCardMeta">
+                    <div className="dishCardTop">
+                      <small>Item #{selected.num}</small>
+                      <span>{selected.group}</span>
+                    </div>
+                    <h3>{selected.name}</h3>
+                    <p>{selected.note}</p>
                   </div>
-                  <h3>{selected.name}</h3>
-                  <p>{selected.note}</p>
                   <div className="dishActions">
                     <Add name={selected.name} weight={selected.weight} />
                     <External

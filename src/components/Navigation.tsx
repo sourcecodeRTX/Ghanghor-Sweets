@@ -146,7 +146,7 @@ function Header({ home }: { home: boolean }) {
     <>
       <header
         className={
-          (home ? "over dark" : "paper") +
+          (home ? "paper heroNav" : "paper") +
           (scrolled ? " compact" : "") +
           (menu >= 0 ? " expanded" : "")
         }

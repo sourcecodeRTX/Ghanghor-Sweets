@@ -1,0 +1,170 @@
+import Link from "next/link";
+import {
+  MapPin,
+  ArrowUpRight,
+  Phone,
+  MessageCircle,
+  Navigation,
+  Star,
+} from "lucide-react";
+import { media } from "@/data/media";
+import {
+  hours,
+  number,
+  shop,
+  tel,
+  directions,
+  whatsapp,
+  feedback,
+  map,
+  origin,
+} from "@/data/shop";
+import { tip, rating, reviews } from "@/data/reviews";
+import { Status, Photo, External } from "./common";
+export function seo(title: string, description: string, path: string) {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title,
+      description,
+      url: path,
+      images: [origin + media.share.src],
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title,
+      description,
+      images: [origin + media.share.src],
+    },
+  };
+}
+export function Signatures() {
+  return (
+    <section className="band signature">
+      <p className="kicker" lang="hi">
+        हमारी खास मिठाइयाँ
+      </p>
+      <h2>House signatures</h2>
+      <div className="features">
+        {[
+          "Syrupy Icons",
+          "Chhena, Cream & Kulhad",
+          "Jardalu-inspired Sandesh",
+        ].map((title, i) => (
+          <Link
+            key={title}
+            href={
+              "/mithai/?category=" +
+              encodeURIComponent(
+                ["Syrupy Icons", "Chhena & Cream", "Seasonal"][i],
+              )
+            }
+          >
+            <Photo
+              id={
+                ["gulab-jamun-imarti", "kulhad-dahi-rabri", "mango-malai-trio"][
+                  i
+                ]
+              }
+            />
+            <div>
+              <em>{["I", "II", "III"][i]}</em>
+              <h3>{title}</h3>
+              <ArrowUpRight />
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+export function Visit({ page = false }: { page?: boolean }) {
+  return (
+    <section className="band columns visit" id="visit">
+      <div>
+        <p className="kicker" lang="hi">
+          आदमपुर, भागलपुर
+        </p>
+        {page ? <h1>Visit Adampur</h1> : <h2>Visit Adampur</h2>}
+        <Status />
+        <p>
+          {shop.address}
+          <br />
+          {hours} daily
+        </p>
+        <a className="textlink" href={tel}>
+          <Phone size={18} />
+          {number}
+        </a>
+        <p>{tip}</p>
+        <External className="btn" href={whatsapp()}>
+          <MessageCircle />
+          WhatsApp the shop
+        </External>
+      </div>
+      <External href={directions} className="mapCard">
+        <MapPin size={56} />
+        <h3>Ghanghor Sweets</h3>
+        <span>
+          {shop.lat}° N · {shop.lng}° E
+        </span>
+        <span className="btn">
+          <Navigation size={18} />
+          Get directions
+        </span>
+      </External>
+    </section>
+  );
+}
+function Quote({ index }: { index: number }) {
+  const [name, quote] = reviews[index];
+  return (
+    <figure className="quote">
+      <blockquote>“{quote}”</blockquote>
+      <figcaption>{name}</figcaption>
+    </figure>
+  );
+}
+export function Voices() {
+  return (
+    <section className="band voices">
+      <p className="kicker">Local voices</p>
+      <div className="voiceHead">
+        <h2>From Bhagalpur</h2>
+        <External href={map}>
+          <Star fill="currentColor" size={19} />
+          {rating}
+        </External>
+      </div>
+      <div className="quotes">
+        <Quote index={0} />
+        <Quote index={2} />
+        <Quote index={7} />
+      </div>
+      <div className="columns pledge">
+        <div>
+          <h3>Fresh batches, every day</h3>
+          <p>
+            Ask which sweets have just come off the kadhai. For chilled chhena
+            and rasmalai, call ahead to check the day’s batch.
+          </p>
+        </div>
+        <div>
+          <h3>Taking something home?</h3>
+          <p>{tip}</p>
+        </div>
+      </div>
+      <details>
+        <summary>Read five more Google reviews</summary>
+        <div className="quotes">
+          {[1, 3, 4, 5, 6].map((i) => (
+            <Quote index={i} key={i} />
+          ))}
+        </div>
+      </details>
+      <External href={feedback}>Send feedback to the owner</External>
+    </section>
+  );
+}

@@ -1,0 +1,4 @@
+# Release gates
+Use pnpm check. Verify widths 360, 375, 390, 430, 768, 1024, 1280, 1440 and 1920 plus landscape. Check hero, masthead, keyboard menus, Escape, dialog focus and scroll lock, reverse scroll at 0/35/65/100%, fallback, search, empty state, gift rows, WhatsApp encoding, IST, lightbox, 404 and every export route.
+Use 44px controls with 8px gaps, 16px fields, 2–3px focus rings, WCAG AA minimum, AAA for primary type, svh/dvh and overflow-x clip. Respect reduced motion, pause hidden effects, lazy-load below fold and prioritize only hero. Performance goals on Indian 4G are LCP <2.5s, CLS <0.1 and INP <200ms. Measure field data after release.
+No invented prices, reviews, dates, credentials, awards or checkout confirmations. Keep ghee claims specific to sweets. Confirm uploaded photo rights. Never check in secrets.

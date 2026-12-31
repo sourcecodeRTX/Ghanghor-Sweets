@@ -1,0 +1,331 @@
+{
+  "special-dosa": {
+    "src": "/images/special-dosa.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "paneer-dosa": {
+    "src": "/images/paneer-dosa.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "plain-dosa": {
+    "src": "/images/plain-dosa.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "idli": {
+    "src": "/images/idli.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "sambhar-vada": {
+    "src": "/images/sambhar-vada.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "cutlet-chaat": {
+    "src": "/images/cutlet-chaat.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "samosa-chaat": {
+    "src": "/images/samosa-chaat.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "kachori-chaat": {
+    "src": "/images/kachori-chaat.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "cutlet": {
+    "src": "/images/cutlet.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "namkeens": {
+    "src": "/images/namkeens.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "rasmalai": {
+    "src": "/images/rasmalai.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "motichoor-laddu": {
+    "src": "/images/motichoor-laddu.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "kadhai": {
+    "src": "/images/kadhai.webp",
+    "width": 1080,
+    "height": 608,
+    "source": "studio",
+    "available": true
+  },
+  "hero-royal": {
+    "src": "/images/hero-royal.jpg",
+    "width": 1672,
+    "height": 941,
+    "source": "studio",
+    "available": true
+  },
+  "ghee-jar-pour": {
+    "src": "/images/ghee-jar-pour.png",
+    "width": 640,
+    "height": 427,
+    "source": "studio",
+    "available": true
+  },
+  "gift-box-4row": {
+    "src": "/images/gift-box-4row.jpg",
+    "width": 950,
+    "height": 594,
+    "source": "studio",
+    "available": true
+  },
+  "gulab-jamun": {
+    "src": "/images/gulab-jamun.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "imarti-jalebi": {
+    "src": "/images/imarti-jalebi.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "kaju-katli": {
+    "src": "/images/kaju-katli.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "mango-sandesh": {
+    "src": "/images/mango-sandesh.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "malai-cup-pista": {
+    "src": "/images/malai-cup-pista.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "malai-cup-anar": {
+    "src": "/images/malai-cup-anar.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "shahi-toast": {
+    "src": "/images/shahi-toast.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "chamcham-malai-chop": {
+    "src": "/images/chamcham-malai-chop.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "gond-laddu": {
+    "src": "/images/gond-laddu.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "kalakand-pista": {
+    "src": "/images/kalakand-pista.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "kulhad-dahi-rabri": {
+    "src": "/images/kulhad-dahi-rabri.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "pure-desi-ghee": {
+    "src": "/images/pure-desi-ghee.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "masala-dosa": {
+    "src": "/images/masala-dosa.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "rajkachori-chaat": {
+    "src": "/images/rajkachori-chaat.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "papdi-chaat": {
+    "src": "/images/papdi-chaat.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "idli-sambhar-vada": {
+    "src": "/images/idli-sambhar-vada.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "kulhad-lassi": {
+    "src": "/images/kulhad-lassi.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "dhokla-laung-lata": {
+    "src": "/images/dhokla-laung-lata.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "samosa": {
+    "src": "/images/samosa.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "kachori": {
+    "src": "/images/kachori.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "dry-fruit-mawa": {
+    "src": "/images/dry-fruit-mawa.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "almond-milk-cake": {
+    "src": "/images/almond-milk-cake.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "kesar-barfi": {
+    "src": "/images/kesar-barfi.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "kadhai-ghewar-craft": {
+    "src": "/images/kadhai-ghewar-craft.jpg",
+    "width": 623,
+    "height": 623,
+    "source": "studio",
+    "available": true
+  },
+  "hero-royal-webp": {
+    "src": "/images/hero-royal.webp",
+    "width": 1672,
+    "height": 941,
+    "source": "studio",
+    "available": true
+  },
+  "kadhai-ghewar-craft-webp": {
+    "src": "/images/kadhai-ghewar-craft.webp",
+    "width": 356,
+    "height": 356,
+    "source": "studio",
+    "available": true
+  },
+  "gift-box-4row-webp": {
+    "src": "/images/gift-box-4row.webp",
+    "width": 1120,
+    "height": 701,
+    "source": "studio",
+    "available": true
+  },
+  "mango-malai-trio": {
+    "src": "/images/mango-malai-trio.jpg",
+    "width": 623,
+    "height": 623,
+    "source": "studio",
+    "available": true
+  },
+  "gulab-jamun-imarti": {
+    "src": "/images/gulab-jamun-imarti.jpg",
+    "width": 623,
+    "height": 623,
+    "source": "studio",
+    "available": true
+  },
+  "ghee-jar-story": {
+    "src": "/images/ghee-jar-pour.jpg",
+    "width": 623,
+    "height": 623,
+    "source": "studio",
+    "available": true
+  },
+  "share": {
+    "src": "/images/hero-royal.jpg",
+    "width": 1672,
+    "height": 941,
+    "source": "studio",
+    "available": true
+  }
+}

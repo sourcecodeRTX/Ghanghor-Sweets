@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env*.local
+.env
+raw-video/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+.vercel/
+.wrangler/
+next-env.d.ts

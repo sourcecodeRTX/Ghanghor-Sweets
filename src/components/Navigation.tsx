@@ -6,7 +6,6 @@ import {
   AnimatePresence,
   motion,
   MotionConfig,
-  useReducedMotion,
 } from "motion/react";
 import {
   Search,
@@ -73,43 +72,6 @@ export function Brand() {
   );
 }
 export function Shell({ children }: { children: ReactNode }) {
-  const reduced = useReducedMotion();
-  useEffect(() => {
-    if (
-      reduced ||
-      matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches
-    )
-      return;
-    let disposed = false;
-    let clear: () => void;
-    import("lenis").then(({ default: Lenis }) => {
-      if (disposed) return;
-      const lenis = new Lenis({
-        autoRaf: true,
-        lerp: 0.16,
-        wheelMultiplier: 0.95,
-        anchors: true,
-      });
-      function check() {
-        if (document.hidden || document.querySelector("[role=dialog]"))
-          lenis.stop();
-        else lenis.start();
-      }
-      const observer = new MutationObserver(check);
-      observer.observe(document.body, { childList: true });
-      document.addEventListener("visibilitychange", check);
-      check();
-      clear = () => {
-        observer.disconnect();
-        document.removeEventListener("visibilitychange", check);
-        lenis.destroy();
-      };
-    });
-    return () => {
-      disposed = true;
-      clear?.();
-    };
-  }, [reduced]);
   const path = usePathname();
   return (
     <MotionConfig reducedMotion="user">

@@ -6,6 +6,7 @@ export const categories = [
   "Syrupy Icons",
   "Ghee & Laddu",
   "Kulhad Dahi & Rabri",
+  "Snacks & Savouries",
   "Seasonal",
   "Pantry",
 ];
@@ -63,7 +64,7 @@ export const sweets = [
   item(
     "mango-sandesh",
     "Mango Sandesh",
-    6,
+    7,
     "A little tribute to Bhagalpur’s Jardalu mango, right down to its leaf and rosy cheek.",
     "Chhena, sugar, mango flavour",
     "Soft, smooth",
@@ -139,7 +140,7 @@ export const sweets = [
   item(
     "pure-desi-ghee",
     "Pure Desi Ghee",
-    7,
+    8,
     "Golden clarified butter to spoon over a hot meal at home.",
     "Milk fat",
     "Rich, aromatic",
@@ -185,9 +186,60 @@ export const sweets = [
     "Milk, sugar, saffron, almonds",
     "Soft, rich",
   ),
+  item(
+    "samosa",
+    "Crispy Samosa",
+    6,
+    "Golden flaky pastry stuffed with warmly spiced potatoes, served hot with tangy chutney.",
+    "Flour, potato, peas, spices",
+    "Crispy, savoury",
+    1,
+  ),
+  item(
+    "kachori",
+    "Khasta Kachori",
+    6,
+    "Crisp puffed kachori fried golden in small batches — a classic Bhagalpur tea-time snack.",
+    "Flour, spiced lentil filling, oil/ghee",
+    "Flaky, crisp",
+    1,
+  ),
+  item(
+    "dhokla-laung-lata",
+    "Dhokla & Savouries",
+    6,
+    "Soft steamed spongy dhokla tempered with mustard seeds and green chillies.",
+    "Gram flour, curd, mustard tempering",
+    "Soft, spongy",
+  ),
+  item(
+    "cutlet",
+    "Veg Cutlet",
+    6,
+    "Crisp golden vegetable patties served warm with green mint chutney.",
+    "Mixed vegetables, breadcrumbs, spices",
+    "Crunchy outside, soft inside",
+  ),
+  item(
+    "kulhad-lassi",
+    "Kulhad Lassi",
+    5,
+    "Chilled thick curd churned sweet and served fresh in an earthen kulhad.",
+    "Fresh curd, sugar, cream, cardamom",
+    "Cool, thick & creamy",
+    1,
+  ),
+  item(
+    "namkeens",
+    "Fresh Namkeens",
+    6,
+    "Crunchy savoury mixtures and tea-time snacks packed fresh for home.",
+    "Gram flour, peanuts, mild spices",
+    "Light, crunchy",
+  ),
 ];
 export const boxed = sweets.filter(
-  (s) => ![3, 5, 7].includes(categories.indexOf(s.category)),
+  (s) => ![3, 5, 6, 8].includes(categories.indexOf(s.category)),
 );
 export const board = [
   "Special Dosa",

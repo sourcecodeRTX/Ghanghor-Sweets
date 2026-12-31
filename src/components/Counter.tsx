@@ -192,32 +192,16 @@ export function Ledger({ sweet = false }: { sweet?: boolean }) {
             {rows.map((row) => {
               const active = selected.id === row.id;
               return (
-                <motion.div
-                  layout="position"
+                <div
                   key={row.id}
                   id={"dish-" + (Number(row.num) - 1)}
                   className={"menuRow" + (active ? " active" : "")}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId={sweet ? "activeSweetRow" : "activeBoardRow"}
-                      className="menuRowBg"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 32,
-                      }}
-                    />
-                  )}
                   <button
                     type="button"
                     className="menuRowBtn"
                     aria-pressed={active}
-                    onPointerEnter={(e) => {
-                      if (e.pointerType === "mouse") setSelectedId(row.id);
-                    }}
                     onClick={() => setSelectedId(row.id)}
-                    onFocus={() => setSelectedId(row.id)}
                   >
                     <small className="menuNum">{row.num}</small>
                     <span className="menuDishCopy">
@@ -226,7 +210,7 @@ export function Ledger({ sweet = false }: { sweet?: boolean }) {
                     </span>
                     <ArrowUpRight size={17} className="menuArrow" />
                   </button>
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -236,10 +220,10 @@ export function Ledger({ sweet = false }: { sweet?: boolean }) {
               <motion.div
                 key={selected.id}
                 className="dishCard"
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0.4, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.16, ease: "easeOut" }}
               >
                 <div className="preview">
                   <Photo id={selected.id} />

@@ -3205,6 +3205,359 @@ summary {
   font-size: 13px;
 }
 
+/* =========================================================================
+   ROUND 2 POLISH:
+   - Borderless Circular Mithai Orbit Hero (NO card box, NO borders)
+   - Centered Footer घनघोर Watermark
+   - Tightened Band / Column Spacing & Rich Story Ghee Layout
+   - Dine-In Seating & Home Delivery Service Cards
+   - Instant Menu Row Active State & Cart Mode Selector
+   ========================================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Tighten global spacing so pages feel cohesive, not sparse */
+.band {
+  padding: clamp(50px, 5.4vw, 94px) var(--pad);
+}
+.inner.band {
+  padding-top: clamp(134px, 10.5vw, 172px);
+}
+.columns {
+  gap: clamp(28px, 4.2vw, 68px);
+}
+
+/* 1. Hero Pills & Borderless Circular Mithai Collage */
+.heroPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.heroPills span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(226, 188, 115, 0.11);
+  border: 1px solid rgba(226, 188, 115, 0.25);
+  color: var(--color-gold);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.mithaiOrbit {
+  position: relative;
+  width: min(100%, 540px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+.orbitGlow {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(226, 188, 115, 0.2) 0%,
+    rgba(90, 19, 26, 0.18) 48%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+.orbitCenter,
+.orbitNode {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 0 !important;
+  outline: none;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
+  background: #220608;
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+  min-width: 0;
+  min-height: 0;
+}
+.orbitCenter .photo,
+.orbitNode .photo {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50%;
+  display: block;
+}
+.orbitCenter img,
+.orbitNode img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  border-radius: 50%;
+}
+.orbitCenter {
+  width: 47%;
+  height: 47%;
+  left: 26.5%;
+  top: 26.5%;
+  z-index: 3;
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(226, 188, 115, 0.08);
+}
+.orbitNode {
+  width: 25.5%;
+  height: 25.5%;
+  z-index: 2;
+}
+.orbitNode:hover,
+.orbitCenter:hover {
+  transform: scale(1.07);
+  z-index: 5;
+  box-shadow: 0 30px 64px rgba(0, 0, 0, 0.68);
+}
+/* Even circular ring coordinates around center (50%, 50%) */
+.orb1 { left: 37.25%; top: 1.5%; }
+.orb2 { left: 69.5%;  top: 19%; }
+.orb3 { left: 69.5%;  top: 55.5%; }
+.orb4 { left: 37.25%; top: 73%; }
+.orb5 { left: 5%;     top: 55.5%; }
+.orb6 { left: 5%;     top: 19%; }
+
+.orbitSeals {
+  position: absolute;
+  right: -2%;
+  top: 0%;
+  display: flex;
+  gap: 6px;
+  color: #f2cf8c;
+  z-index: 4;
+}
+.orbitSeals > svg {
+  width: clamp(46px, 3.8vw, 60px);
+  height: auto;
+  background: rgba(31, 7, 9, 0.92);
+  border-radius: 50%;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+}
+
+@media (max-width: 1023px) {
+  .heroPills {
+    justify-content: center;
+  }
+  .mithaiOrbit {
+    width: min(88vw, 430px);
+  }
+  .orbitSeals {
+    right: 2%;
+    top: -4%;
+  }
+}
+
+@media (max-width: 767px) {
+  .mithaiOrbit {
+    width: min(90vw, 350px);
+  }
+  .orbitCenter {
+    width: 46%;
+    height: 46%;
+    left: 27%;
+    top: 27%;
+  }
+  .orbitNode {
+    width: 24.5%;
+    height: 24.5%;
+  }
+  .orbitSeals > svg {
+    width: 42px;
+  }
+}
+
+/* 2. Centered Footer घनघोर Watermark */
+.footerWatermark {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%);
+  bottom: 4px !important;
+  text-align: center;
+  white-space: nowrap;
+  font-size: clamp(92px, 16vw, 235px) !important;
+  opacity: 0.055;
+}
+
+/* 3. Cart Mode Selector (Home Delivery / Takeaway / Dine-In) */
+.cartModes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.cartModes button {
+  min-height: 40px;
+  min-width: 0;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 1px solid var(--color-rule-light);
+  background: var(--color-card);
+  color: var(--color-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background 0.16s, color 0.16s, border-color 0.16s;
+}
+.cartModes button[aria-pressed="true"] {
+  background: var(--color-sindoor);
+  color: var(--color-gold);
+  border-color: var(--color-sindoor);
+}
+
+/* 4. Instant, Zero-Lag Menu Row Active State */
+.menuRowBtn {
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.menuRowBtn:hover {
+  background: rgba(90, 19, 26, 0.05);
+}
+.menuRow.active .menuRowBtn {
+  background: var(--color-velvet);
+  color: var(--color-ivory-on-dark);
+  border-color: transparent;
+  box-shadow: 0 8px 22px rgba(38, 9, 11, 0.16);
+}
+
+/* 5. Dine-In / Delivery / Takeaway Service Strip */
+.serviceStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+.serviceCard {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--color-card);
+  border: 1px solid var(--color-rule-light);
+  box-shadow: 0 8px 24px rgba(38, 9, 11, 0.05);
+}
+.serviceIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-sindoor);
+  color: var(--color-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.serviceCard h3 {
+  margin: 0 0 5px;
+  font-size: 18.5px;
+}
+.serviceCard p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+/* 6. Balanced Story Page Layout (no sparse space!) */
+.storyTop > .photo,
+.storyGhee > .photo {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(38, 9, 11, 0.12);
+  max-width: 540px;
+  justify-self: center;
+}
+.storyMiniCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+.storyMiniCard {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--color-card);
+  border: 1px solid var(--color-rule-light);
+}
+.storyMiniCard svg {
+  color: var(--color-bronze-text);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.storyMiniCard strong {
+  display: block;
+  font-size: 14px;
+  color: var(--color-sindoor);
+}
+.storyMiniCard span {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+.storyGheeCopy p {
+  margin-bottom: 18px;
+  max-width: 56ch;
+}
+.storySteps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+.storyStepRow {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--color-card);
+  border: 1px solid var(--color-rule-light);
+}
+.storyStepIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--color-sindoor);
+  color: var(--color-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.storyStepRow strong {
+  display: block;
+  font-size: 15px;
+  color: var(--color-sindoor);
+  margin-bottom: 2px;
+}
+.storyStepRow p {
+  margin: 0 !important;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1023px) {
+  .serviceStrip {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 767px) {
+  .storyMiniCards {
+    grid-template-columns: 1fr;
+  }
+  .cartModes {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1023px) {
   .craftHeader,

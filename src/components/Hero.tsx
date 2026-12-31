@@ -1,4 +1,3 @@
-"use client";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -7,9 +6,9 @@ import {
   MapPin,
   Leaf,
   Droplet,
+  Truck,
+  Utensils,
 } from "lucide-react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
 import { shop, map } from "@/data/shop";
 import { rating } from "@/data/reviews";
 import { Photo, External } from "./common";
@@ -58,18 +57,18 @@ function Seal({ veg = false }: { veg?: boolean }) {
   );
 }
 
-export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 28]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.035]);
+const orbitMithai = [
+  { id: "kaju-katli", label: "Kaju Katli", cls: "orb1" },
+  { id: "gulab-jamun", label: "Gulab Jamun", cls: "orb2" },
+  { id: "malai-cup-pista", label: "Pista Malai", cls: "orb3" },
+  { id: "mango-sandesh", label: "Mango Sandesh", cls: "orb4" },
+  { id: "rasmalai", label: "Rasmalai", cls: "orb5" },
+  { id: "malai-cup-anar", label: "Anar Malai", cls: "orb6" },
+];
 
+export default function Hero() {
   return (
-    <section ref={ref} className="hero dark">
+    <section className="hero dark">
       <div className="heroInner">
         <div className="heroCopy">
           <div className="hindi" lang="hi">
@@ -83,8 +82,9 @@ export default function Hero() {
             Pure <em>Bhagalpur.</em>
           </h1>
           <p>
-            Fresh chhena, slow-clarified desi ghee mithai, and an evening of
-            live chaat &amp; dosa in Adampur.
+            Fresh chhena, slow-clarified desi ghee mithai, crispy samosa &amp;
+            kachori, and live chaat &amp; dosa — enjoy at our spacious Adampur
+            tables or order online for home delivery.
           </p>
           <div className="actions">
             <Link href="/mithai/" className="btn gold">
@@ -93,6 +93,14 @@ export default function Hero() {
             <Link className="ghost" href="/gifting/">
               Build a 4-Row Box <ArrowRight size={18} />
             </Link>
+          </div>
+          <div className="heroPills">
+            <span>
+              <Utensils size={14} /> Comfortable Dine-In Seating
+            </span>
+            <span>
+              <Truck size={14} /> Home Delivery Available
+            </span>
           </div>
           <div className="heroTrust">
             <External className="review" href={map}>
@@ -107,16 +115,33 @@ export default function Hero() {
           </div>
         </div>
 
-        <motion.div className="heroVisual" style={{ y, scale }}>
-          <div className="heroFrame">
-            <Photo id="hero-royal" priority />
-            <div className="heroFrameGlow" aria-hidden="true" />
+        <div className="heroVisual">
+          <div className="mithaiOrbit">
+            <div className="orbitGlow" aria-hidden="true" />
+            <Link
+              href="/mithai/"
+              className="orbitCenter"
+              aria-label="Explore signature motichoor laddu and royal mithai"
+            >
+              <Photo id="motichoor-laddu" priority />
+            </Link>
+            {orbitMithai.map((item) => (
+              <Link
+                key={item.id}
+                href={"/mithai/?item=" + item.id}
+                className={"orbitNode " + item.cls}
+                title={item.label}
+                aria-label={"View " + item.label}
+              >
+                <Photo id={item.id} priority />
+              </Link>
+            ))}
+            <div className="orbitSeals">
+              <Seal veg />
+              <Seal />
+            </div>
           </div>
-          <div className="seals">
-            <Seal veg />
-            <Seal />
-          </div>
-        </motion.div>
+        </div>
       </div>
 
       <a href="#craft" className="scrollCue">

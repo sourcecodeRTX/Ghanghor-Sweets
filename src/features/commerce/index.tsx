@@ -34,6 +34,7 @@ export type CartItem = {
 export const checkoutEnabled = process.env.NEXT_PUBLIC_ENABLE_CART === "true";
 
 const STORAGE_KEY = "ghanghor_order_cart_v1";
+const EMPTY_ITEMS: CartItem[] = [];
 const listeners = new Set<() => void>();
 let items: CartItem[] = [];
 let hydrated = false;
@@ -92,7 +93,7 @@ export const cartStore = {
     return items;
   },
   getServerSnapshot(): CartItem[] {
-    return [];
+    return EMPTY_ITEMS;
   },
   getCount(): number {
     hydrate();
@@ -227,10 +228,15 @@ export function CartTrigger({ onOpen }: { onOpen: () => void }) {
 
 export function CartDrawer({ close }: { close: () => void }) {
   const { items: list, count } = useCart();
+  const [mode, setMode] = useState<"Home Delivery" | "Takeaway" | "Dine-In">(
+    "Home Delivery",
+  );
 
   const message =
     list.length > 0
-      ? "I would like to order these items for takeaway/pickup:\n" +
+      ? "I would like to order these items (" +
+        mode +
+        "):\n" +
         list
           .map(
             (item, idx) =>
@@ -244,7 +250,7 @@ export function CartDrawer({ close }: { close: () => void }) {
               item.qty,
           )
           .join("\n") +
-        "\nPlease confirm prices, availability and pickup time."
+        "\nPlease confirm prices, availability and timing."
       : "What is available at the Adampur counter today?";
 
   return (
@@ -254,9 +260,8 @@ export function CartDrawer({ close }: { close: () => void }) {
           <ShoppingBag size={42} strokeWidth={1.25} />
           <h3>Your order cart is empty</h3>
           <p>
-            Add mithai, dosa, chaat, or gift boxes to build your pickup list.
-            Prices and batch availability are confirmed directly by our Adampur
-            counter on WhatsApp.
+            Add mithai, samosa, kachori, dosa, chaat, or gift boxes for home
+            delivery, takeaway, or comfortable dine-in seating at Adampur.
           </p>
         </div>
       ) : (
@@ -264,8 +269,20 @@ export function CartDrawer({ close }: { close: () => void }) {
           <p className="cartNote">
             {checkoutEnabled
               ? "Review your selection before confirming."
-              : "Online payment is coming soon. Send your selected cart on WhatsApp to confirm prices and pickup time."}
+              : "Online ordering is available via WhatsApp for home delivery, takeaway, or table prep. Prices are confirmed by the counter."}
           </p>
+          <div className="cartModes" role="group" aria-label="Order type">
+            {(["Home Delivery", "Takeaway", "Dine-In"] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={mode === m}
+                onClick={() => setMode(m)}
+              >
+                {m}
+              </button>
+            ))}
+          </div>
           <ul className="cartList">
             {list.map((item) => (
               <li key={item.id} className="cartRow">

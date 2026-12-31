@@ -143,9 +143,14 @@ export default function Canvas({ progress, fallback }: Props) {
         let last = -1;
         render = () => {
           const p = progress.get();
-          if (!dirty && last === p && (p < 0.11 || p > 0.56)) return;
+          const inActiveRange = p >= 0.08 && p <= 0.6;
+          if (!dirty && last === p && !inActiveRange) return;
           dirty = false;
           last = p;
+          if (!inActiveRange && p < 0.08) {
+            renderer.clear();
+            return;
+          }
           uniforms.progress.value = p;
           uniforms.clock.value = performance.now() / 1000;
           uniforms.ratio.value = el.width / el.height;

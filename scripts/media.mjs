@@ -63,6 +63,8 @@ for (const id of [
   "gift-box-4row",
   "mango-malai-trio",
   "gulab-jamun-imarti",
+  "sig-syrupy-icons",
+  "sig-seasonal-sandesh",
 ]) {
   if (entries[id]) entries[id + "-webp"] = entries[id];
   if (existsSync(root + id + ".jpg") || !entries[id])

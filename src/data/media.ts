@@ -26,6 +26,8 @@ const labels: Record<string, string> = {
   "malai-cup-pista": "Pista malai cup with saffron cream",
   "dhokla-laung-lata": "Dhokla with mustard seeds",
   "kadhai-ghewar-craft": "Ghewar frying in a cast-iron kadhai",
+  "sig-syrupy-icons": "Warm gulab jamun, golden imarti and crisp jalebi on antique brass platters",
+  "sig-seasonal-sandesh": "Jardalu-inspired mango sandesh and saffron anar malai cups on a brass platter",
 };
 export const media: Record<string, Media> = Object.fromEntries(
   Object.entries(manifest).map(([id, m]) => {

@@ -314,6 +314,20 @@
     "source": "studio",
     "available": true
   },
+  "sig-syrupy-icons": {
+    "src": "/images/sig-syrupy-icons.jpg",
+    "width": 1024,
+    "height": 1024,
+    "source": "studio",
+    "available": true
+  },
+  "sig-seasonal-sandesh": {
+    "src": "/images/sig-seasonal-sandesh.jpg",
+    "width": 1024,
+    "height": 1024,
+    "source": "studio",
+    "available": true
+  },
   "ghee-jar-story": {
     "src": "/images/ghee-jar-pour.jpg",
     "width": 623,

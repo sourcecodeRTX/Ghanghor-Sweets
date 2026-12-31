@@ -1,7 +1,7 @@
 import { shop } from "./shop";
 export const rating = shop.rating + " · " + shop.reviews + " Google Reviews";
 export const tip =
-  "Seating is limited in the evening. Call ahead for takeaway and confirm your pickup time before you leave.";
+  "Sit comfortably at our spacious indoor tables for hot dosa, chaat and mithai — or order online via WhatsApp for quick home delivery and takeaway.";
 
 // Verbatim excerpts supplied by the owner-side project contact. Retain spelling and punctuation.
 export const reviews = [

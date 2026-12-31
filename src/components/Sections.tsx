@@ -9,6 +9,8 @@ import {
   Clock,
   ShoppingBag,
   Quote as QuoteIcon,
+  Utensils,
+  Truck,
 } from "lucide-react";
 import { media } from "@/data/media";
 import {
@@ -77,9 +79,7 @@ export function Signatures() {
           >
             <Photo
               id={
-                ["gulab-jamun-imarti", "kulhad-dahi-rabri", "mango-malai-trio"][
-                  i
-                ]
+                ["sig-syrupy-icons", "rasmalai", "sig-seasonal-sandesh"][i]
               }
             />
             <div className="sigCardMeta">
@@ -96,39 +96,79 @@ export function Signatures() {
 
 export function Visit({ page = false }: { page?: boolean }) {
   return (
-    <section className="band columns visit" id="visit">
-      <div>
-        <p className="kicker" lang="hi">
-          आदमपुर, भागलपुर
-        </p>
-        {page ? <h1>Visit Adampur</h1> : <h2>Visit Adampur</h2>}
-        <Status />
-        <p>
-          {shop.address}
-          <br />
-          {hours} daily
-        </p>
-        <a className="textlink" href={tel}>
-          <Phone size={18} />
-          {number}
-        </a>
-        <p>{tip}</p>
-        <External className="btn" href={whatsapp()}>
-          <MessageCircle />
-          WhatsApp the shop
+    <section className="band visit" id="visit">
+      <div className="serviceStrip">
+        <article className="serviceCard">
+          <span className="serviceIcon">
+            <Utensils size={20} />
+          </span>
+          <div>
+            <h3>Spacious Dine-In Seating</h3>
+            <p>
+              Plenty of comfortable indoor tables so you and your family can sit
+              back and enjoy hot dosa, chaat and fresh mithai calmly.
+            </p>
+          </div>
+        </article>
+        <article className="serviceCard">
+          <span className="serviceIcon">
+            <Truck size={20} />
+          </span>
+          <div>
+            <h3>Online &amp; Home Delivery</h3>
+            <p>
+              Order sweets, snacks and festive gift boxes on WhatsApp for fast
+              doorstep delivery across Bhagalpur.
+            </p>
+          </div>
+        </article>
+        <article className="serviceCard">
+          <span className="serviceIcon">
+            <ShoppingBag size={20} />
+          </span>
+          <div>
+            <h3>Fresh Counter Takeaway</h3>
+            <p>
+              Drop in for quick packing of warm batches, samosa, kachori and
+              chilled kulhad rabri to take home.
+            </p>
+          </div>
+        </article>
+      </div>
+      <div className="columns">
+        <div>
+          <p className="kicker" lang="hi">
+            आदमपुर, भागलपुर
+          </p>
+          {page ? <h1>Visit Adampur</h1> : <h2>Visit Adampur</h2>}
+          <Status />
+          <p>
+            {shop.address}
+            <br />
+            {hours} daily
+          </p>
+          <a className="textlink" href={tel}>
+            <Phone size={18} />
+            {number}
+          </a>
+          <p>{tip}</p>
+          <External className="btn" href={whatsapp()}>
+            <MessageCircle />
+            Order on WhatsApp
+          </External>
+        </div>
+        <External href={directions} className="mapCard">
+          <MapPin size={56} />
+          <h3>Ghanghor Sweets</h3>
+          <span>
+            {shop.lat}° N · {shop.lng}° E
+          </span>
+          <span className="btn">
+            <Navigation size={18} />
+            Get directions
+          </span>
         </External>
       </div>
-      <External href={directions} className="mapCard">
-        <MapPin size={56} />
-        <h3>Ghanghor Sweets</h3>
-        <span>
-          {shop.lat}° N · {shop.lng}° E
-        </span>
-        <span className="btn">
-          <Navigation size={18} />
-          Get directions
-        </span>
-      </External>
     </section>
   );
 }

@@ -34,7 +34,11 @@ export function Cards({
           </button>
           <div className="sweetCardActions">
             <span className="sweetCatPill">{s.category}</span>
-            <Add name={s.name} weight="500g" compact />
+            <Add
+              name={s.name}
+              weight={s.category === "Snacks & Savouries" ? "1 Plate" : "500g"}
+              compact
+            />
           </div>
         </article>
       ))}

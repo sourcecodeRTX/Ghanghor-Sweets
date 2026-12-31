@@ -3,7 +3,6 @@ import "@fontsource-variable/fraunces/standard-italic.css";
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource/tiro-devanagari-hindi/devanagari.css";
 import "@fontsource-variable/noto-sans-devanagari";
-import "lenis/dist/lenis.css";
 import "./globals.css";
 import { Brand, Shell } from "@/components/Navigation";
 import { External } from "@/components/common";
@@ -87,9 +86,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   {shop.hindi}
                 </p>
                 <p className="footerAbout">
-                  Fresh chhena sweets, slow-clarified desi ghee mithai and an
-                  evening counter of live chaat &amp; dosa in Adampur,
-                  Bhagalpur.
+                  Fresh chhena sweets, slow-clarified desi ghee mithai, hot
+                  samosa &amp; kachori, and live chaat &amp; dosa in Adampur,
+                  Bhagalpur — with comfortable dine-in seating and home delivery.
                 </p>
               </div>
 

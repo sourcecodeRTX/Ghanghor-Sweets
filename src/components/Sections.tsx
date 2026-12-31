@@ -6,6 +6,9 @@ import {
   MessageCircle,
   Navigation,
   Star,
+  Clock,
+  ShoppingBag,
+  Quote as QuoteIcon,
 } from "lucide-react";
 import { media } from "@/data/media";
 import {
@@ -21,6 +24,7 @@ import {
 } from "@/data/shop";
 import { tip, rating, reviews } from "@/data/reviews";
 import { Status, Photo, External } from "./common";
+
 export function seo(title: string, description: string, path: string) {
   return {
     title,
@@ -40,13 +44,21 @@ export function seo(title: string, description: string, path: string) {
     },
   };
 }
+
 export function Signatures() {
   return (
     <section className="band signature">
-      <p className="kicker" lang="hi">
-        हमारी खास मिठाइयाँ
-      </p>
-      <h2>House signatures</h2>
+      <div className="sectionHead">
+        <div>
+          <p className="kicker" lang="hi">
+            हमारी खास मिठाइयाँ
+          </p>
+          <h2>House signatures</h2>
+        </div>
+        <Link href="/mithai/" className="textlink">
+          Explore all sweets <ArrowUpRight size={18} />
+        </Link>
+      </div>
       <div className="features">
         {[
           "Syrupy Icons",
@@ -55,6 +67,7 @@ export function Signatures() {
         ].map((title, i) => (
           <Link
             key={title}
+            className="sigCard"
             href={
               "/mithai/?category=" +
               encodeURIComponent(
@@ -69,10 +82,10 @@ export function Signatures() {
                 ]
               }
             />
-            <div>
+            <div className="sigCardMeta">
               <em>{["I", "II", "III"][i]}</em>
               <h3>{title}</h3>
-              <ArrowUpRight />
+              <ArrowUpRight size={20} />
             </div>
           </Link>
         ))}
@@ -80,6 +93,7 @@ export function Signatures() {
     </section>
   );
 }
+
 export function Visit({ page = false }: { page?: boolean }) {
   return (
     <section className="band columns visit" id="visit">
@@ -118,53 +132,109 @@ export function Visit({ page = false }: { page?: boolean }) {
     </section>
   );
 }
+
+function getInitials(name: string) {
+  const parts = name.trim().split(/\s+/);
+  return ((parts[0]?.[0] || "") + (parts[1]?.[0] || parts[0]?.[1] || "")).toUpperCase();
+}
+
 function Quote({ index }: { index: number }) {
   const [name, quote] = reviews[index];
   return (
-    <figure className="quote">
+    <figure className="quoteCard">
+      <div className="quoteCardTop">
+        <QuoteIcon size={22} className="quoteGlyph" aria-hidden="true" />
+        <span className="quoteSource">Google Review</span>
+      </div>
       <blockquote>“{quote}”</blockquote>
-      <figcaption>{name}</figcaption>
+      <figcaption>
+        <span className="quoteAvatar" aria-hidden="true">
+          {getInitials(name)}
+        </span>
+        <span className="quoteAuthor">
+          <strong>{name}</strong>
+          <small>Bhagalpur visitor</small>
+        </span>
+      </figcaption>
     </figure>
   );
 }
+
 export function Voices() {
   return (
     <section className="band voices">
-      <p className="kicker">Local voices</p>
-      <div className="voiceHead">
-        <h2>From Bhagalpur</h2>
-        <External href={map}>
-          <Star fill="currentColor" size={19} />
-          {rating}
+      <div className="voiceBanner">
+        <div>
+          <p className="kicker">Local voices</p>
+          <h2>From Bhagalpur</h2>
+          <p className="voiceSub">
+            Real words shared by visitors on Google Maps about our sweets,
+            snacks and Adampur counter.
+          </p>
+        </div>
+        <External href={map} className="ratingCard">
+          <div className="ratingScore">
+            <strong>{shop.rating}</strong>
+            <span>/ 5</span>
+          </div>
+          <div className="ratingMeta">
+            <div className="ratingStars" aria-label={rating}>
+              {[1, 2, 3, 4].map((n) => (
+                <Star key={n} size={15} fill="currentColor" />
+              ))}
+              <Star size={15} />
+            </div>
+            <span>{shop.reviews} Google Reviews</span>
+          </div>
+          <ArrowUpRight size={18} className="ratingArrow" />
         </External>
       </div>
+
       <div className="quotes">
         <Quote index={0} />
         <Quote index={2} />
         <Quote index={7} />
       </div>
-      <div className="columns pledge">
-        <div>
-          <h3>Fresh batches, every day</h3>
-          <p>
-            Ask which sweets have just come off the kadhai. For chilled chhena
-            and rasmalai, call ahead to check the day’s batch.
-          </p>
-        </div>
-        <div>
-          <h3>Taking something home?</h3>
-          <p>{tip}</p>
-        </div>
-      </div>
-      <details>
-        <summary>Read five more Google reviews</summary>
+
+      <details className="moreReviews">
+        <summary>
+          <span>Read 5 more Google reviews</span>
+          <ArrowUpRight size={17} />
+        </summary>
         <div className="quotes">
           {[1, 3, 4, 5, 6].map((i) => (
             <Quote index={i} key={i} />
           ))}
         </div>
       </details>
-      <External href={feedback}>Send feedback to the owner</External>
+
+      <div className="pledge">
+        <article className="pledgeCard">
+          <div className="pledgeIcon">
+            <Clock size={22} />
+          </div>
+          <div>
+            <h3>Fresh batches, every day</h3>
+            <p>
+              Ask which sweets have just come off the kadhai. For chilled chhena
+              and rasmalai, call ahead to check the day’s batch.
+            </p>
+          </div>
+        </article>
+        <article className="pledgeCard">
+          <div className="pledgeIcon">
+            <ShoppingBag size={22} />
+          </div>
+          <div>
+            <h3>Taking something home?</h3>
+            <p>{tip}</p>
+          </div>
+        </article>
+      </div>
+
+      <div className="voiceFoot">
+        <External href={feedback}>Send feedback to the owner</External>
+      </div>
     </section>
   );
 }

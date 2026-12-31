@@ -24,9 +24,15 @@ export function Photo({
           alt={m.alt}
           width={m.width}
           height={m.height}
+          sizes={
+            priority
+              ? "(max-width: 767px) 100vw, (max-width: 1200px) 60vw, 56vw"
+              : "(max-width: 767px) 50vw, 33vw"
+          }
           style={{ objectPosition: m.objectPosition }}
           className={m.source}
           loading={priority ? "eager" : "lazy"}
+          decoding={priority ? "sync" : "async"}
           fetchPriority={priority ? "high" : "auto"}
           onError={() => fail(id)}
         />

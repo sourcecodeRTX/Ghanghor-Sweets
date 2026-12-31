@@ -45,9 +45,9 @@ export default function Canvas({ progress, fallback }: Props) {
       render = () => {};
     const fit = () => {
       dirty = true;
-      const d = Math.min(devicePixelRatio, innerWidth < 768 ? 1.5 : 2);
-      el.width = Math.round(el.clientWidth * d);
-      el.height = Math.round(el.clientHeight * d);
+      const d = Math.min(devicePixelRatio, innerWidth < 768 ? 1 : 1.25);
+      el.width = Math.max(1, Math.round(el.clientWidth * d));
+      el.height = Math.max(1, Math.round(el.clientHeight * d));
     };
     const loop = () => {
       if (dead || !visible || document.hidden) return;

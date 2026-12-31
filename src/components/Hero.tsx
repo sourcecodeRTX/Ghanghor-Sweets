@@ -8,17 +8,12 @@ import {
   Leaf,
   Droplet,
 } from "lucide-react";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { shop, map } from "@/data/shop";
 import { rating } from "@/data/reviews";
 import { Photo, External } from "./common";
+
 function Seal({ veg = false }: { veg?: boolean }) {
   const id = veg ? "veg" : "ghee";
   return (
@@ -62,6 +57,7 @@ function Seal({ veg = false }: { veg?: boolean }) {
     </svg>
   );
 }
+
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -69,79 +65,60 @@ export default function Hero() {
     target: ref,
     offset: ["start start", "end start"],
   });
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
-  const x = useMotionValue(0),
-    y = useMotionValue(0);
+  const y = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 28]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.035]);
+
   return (
-    <section
-      ref={ref}
-      className="hero dark"
-      onPointerMove={(e) => {
-        if (!reduce && e.pointerType === "mouse") {
-          x.set((e.clientX / window.innerWidth - 0.5) * 18);
-          y.set((e.clientY / window.innerHeight - 0.5) * 14);
-        }
-      }}
-    >
-      <motion.div className="heroPhoto" style={{ x, y, scale }}>
-        <Photo id="hero-royal" priority />
-      </motion.div>
-      <div className="shade" />
-      <div className="seals">
-        <Seal veg />
-        <Seal />
-      </div>
-      <div className="heroCopy">
-        <div className="hindi" lang="hi">
-          <span />
-          {shop.hindi}
-          <span />
+    <section ref={ref} className="hero dark">
+      <div className="heroInner">
+        <div className="heroCopy">
+          <div className="hindi" lang="hi">
+            <span />
+            {shop.hindi}
+            <span />
+          </div>
+          <h1>
+            Pure Ghee.
+            <br />
+            Pure <em>Bhagalpur.</em>
+          </h1>
+          <p>
+            Fresh chhena, slow-clarified desi ghee mithai, and an evening of
+            live chaat &amp; dosa in Adampur.
+          </p>
+          <div className="actions">
+            <Link href="/mithai/" className="btn gold">
+              Explore Mithai <ArrowRight size={19} />
+            </Link>
+            <Link className="ghost" href="/gifting/">
+              Build a 4-Row Box <ArrowRight size={18} />
+            </Link>
+          </div>
+          <div className="heroTrust">
+            <External className="review" href={map}>
+              <Star size={16} fill="currentColor" />
+              {rating}
+            </External>
+            <i />
+            <Link href="/visit/">
+              <MapPin size={17} />
+              Adampur, Bhagalpur
+            </Link>
+          </div>
         </div>
-        <h1>
-          Pure Ghee.
-          <br />
-          Pure <em>Bhagalpur.</em>
-        </h1>
-        <p>
-          Fresh chhena, slow-clarified desi ghee mithai, and an evening of live
-          chaat &amp; dosa in Adampur.
-        </p>
-        <div className="actions">
-          <Link
-            href="/mithai/"
-            className="btn gold"
-            onPointerMove={(event) => {
-              if (reduce || event.pointerType !== "mouse") return;
-              const target = event.currentTarget,
-                box = target.getBoundingClientRect();
-              target.style.translate =
-                (event.clientX - box.x - box.width / 2) * 0.055 +
-                "px " +
-                (event.clientY - box.y - box.height / 2) * 0.09 +
-                "px";
-            }}
-            onPointerLeave={(event) => {
-              event.currentTarget.style.translate = "";
-            }}
-          >
-            Explore Mithai <ArrowRight size={19} />
-          </Link>
-          <Link className="ghost" href="/gifting/">
-            Build a 4-Row Box <ArrowRight size={18} />
-          </Link>
-        </div>
+
+        <motion.div className="heroVisual" style={{ y, scale }}>
+          <div className="heroFrame">
+            <Photo id="hero-royal" priority />
+            <div className="heroFrameGlow" aria-hidden="true" />
+          </div>
+          <div className="seals">
+            <Seal veg />
+            <Seal />
+          </div>
+        </motion.div>
       </div>
-      <div className="heroBase">
-        <External className="review" href={map}>
-          <Star size={16} fill="currentColor" />
-          {rating}
-        </External>
-        <i />
-        <Link href="/visit/">
-          <MapPin size={17} />
-          Adampur, Bhagalpur
-        </Link>
-      </div>
+
       <a href="#craft" className="scrollCue">
         <span />
         Scroll to discover <ArrowDown size={15} />

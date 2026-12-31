@@ -17,16 +17,25 @@ export function Cards({
   return (
     <div className="catalog">
       {list.map((s) => (
-        <article key={s.id}>
-          <button onClick={() => select?.(s)}>
+        <article key={s.id} className="sweetCard">
+          <button
+            type="button"
+            className="sweetCardBody"
+            onClick={() => select?.(s)}
+          >
             <Photo id={productPhoto(s.id)} />
-            <span className="productName">
-              {s.name}
-              <ArrowUpRight />
-            </span>
-            <span>{s.texture}</span>
+            <div className="sweetCardMeta">
+              <span className="productName">
+                {s.name}
+                <ArrowUpRight size={18} />
+              </span>
+              <span className="sweetTexture">{s.texture}</span>
+            </div>
           </button>
-          <Add name={s.name} weight="500g" />
+          <div className="sweetCardActions">
+            <span className="sweetCatPill">{s.category}</span>
+            <Add name={s.name} weight="500g" compact />
+          </div>
         </article>
       ))}
     </div>

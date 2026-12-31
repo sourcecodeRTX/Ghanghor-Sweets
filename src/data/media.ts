@@ -45,7 +45,7 @@ export const media: Record<string, Media> = Object.fromEntries(
             : m.height > m.width
               ? "4 / 5"
               : "4 / 3",
-        objectPosition: id === "hero-royal" ? "right center" : "50% 50%",
+        objectPosition: id === "hero-royal" ? "center center" : "50% 50%",
       }),
     ];
   }),

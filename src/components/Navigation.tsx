@@ -28,6 +28,7 @@ import {
   number,
 } from "@/data/shop";
 import { board, categories, sweets, extras } from "@/data/catalog";
+import { CartTrigger, CartDrawer } from "@/features/commerce";
 import { Crest, External, Modal, Photo, Status } from "./common";
 const groups = [
   categories
@@ -83,7 +84,12 @@ export function Shell({ children }: { children: ReactNode }) {
     let clear: () => void;
     import("lenis").then(({ default: Lenis }) => {
       if (disposed) return;
-      const lenis = new Lenis({ autoRaf: true, lerp: 0.14, anchors: true });
+      const lenis = new Lenis({
+        autoRaf: true,
+        lerp: 0.16,
+        wheelMultiplier: 0.95,
+        anchors: true,
+      });
       function check() {
         if (document.hidden || document.querySelector("[role=dialog]"))
           lenis.stop();
@@ -107,7 +113,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
   return (
     <MotionConfig reducedMotion="user">
-      <Header key={path} home={path === "/"} />
+      <Header home={path === "/"} />
       {children}
     </MotionConfig>
   );
@@ -137,8 +143,23 @@ function Header({ home }: { home: boolean }) {
     setMenu(i);
     if (i >= 0) show(picks[i][0].id);
   }
+  const [prevPath, setPrevPath] = useState(path);
+  if (prevPath !== path) {
+    setPrevPath(path);
+    setMenu(-1);
+    setPanel("");
+  }
   useEffect(() => {
-    const sync = () => scroll(window.scrollY > 48);
+    let ticking = false;
+    const sync = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const next = window.scrollY > 48;
+        scroll((prev) => (prev === next ? prev : next));
+        ticking = false;
+      });
+    };
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (document.activeElement?.closest(".mega"))
@@ -149,7 +170,7 @@ function Header({ home }: { home: boolean }) {
       }
     };
     sync();
-    window.addEventListener("scroll", sync);
+    window.addEventListener("scroll", sync, { passive: true });
     document.addEventListener("keydown", key);
     return () => {
       window.removeEventListener("scroll", sync);
@@ -220,6 +241,7 @@ function Header({ home }: { home: boolean }) {
             >
               <Search />
             </button>
+            <CartTrigger onOpen={() => open("Cart")} />
             <button
               className="icon wide"
               aria-label="Store hours and directions"
@@ -288,7 +310,9 @@ function Header({ home }: { home: boolean }) {
           )}
         </AnimatePresence>
       </header>
-      {panel && (
+      {panel === "Cart" ? (
+        <CartDrawer close={() => open("")} />
+      ) : panel ? (
         <Modal
           title={panel}
           close={() => open("")}
@@ -364,7 +388,7 @@ function Header({ home }: { home: boolean }) {
             </>
           )}
         </Modal>
-      )}
+      ) : null}
       <div className="quick">
         <a href={tel}>
           <Phone />

@@ -3347,13 +3347,12 @@ summary {
 .footerWatermark {
   left: 50% !important;
   right: auto !important;
-  top: 42% !important;
-  bottom: auto !important;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
+  bottom: 4px !important;
   text-align: center;
   white-space: nowrap;
   font-size: clamp(92px, 16vw, 235px) !important;
-  opacity: 0.06;
+  opacity: 0.055;
 }
 
 /* 3. Cart Mode Selector (Home Delivery / Takeaway / Dine-In) */
@@ -3560,9 +3559,8 @@ summary {
     padding-bottom: 112px !important;
   }
   .footerWatermark {
-    font-size: clamp(82px, 24vw, 150px) !important;
-    top: 40% !important;
-    bottom: auto !important;
+    font-size: 30vw;
+    bottom: 6%;
   }
   .footerBottom {
     flex-direction: column;
@@ -4178,19 +4176,22 @@ header.paper.heroNav .outlineBtn:hover {
   }
 }
 
-/* Headline-first responsive Hero (balanced text + visual above the fold) */
+/* Visual-First Mobile Hero */
 @media (max-width: 1023px) {
   .hero.heroLight {
     min-height: auto;
-    padding: 110px var(--pad) 38px;
+    padding: 114px var(--pad) 42px;
   }
   .heroLight .heroInner {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 22px;
+  }
+  .heroLight .heroVisual {
+    order: -1;
   }
   .heroPlatterStage {
-    width: min(92vw, 440px);
-    padding: 8px 12px 0;
+    width: min(94vw, 440px);
+    padding: 12px 10px 58px;
   }
   .heroLight .heroCopy {
     margin: 0 auto;
@@ -4209,18 +4210,6 @@ header.paper.heroNav .outlineBtn:hover {
   .heroLight .heroTrust {
     justify-content: center;
   }
-  .heroScrollInvite {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    transform: none;
-    display: flex;
-    width: fit-content;
-    margin: 14px auto 0;
-  }
-  .heroScrollInvite:hover {
-    transform: translateY(2px);
-  }
   .heroArchLine,
   .heroHalo {
     display: none;
@@ -4229,36 +4218,29 @@ header.paper.heroNav .outlineBtn:hover {
 
 @media (max-width: 767px) {
   .hero.heroLight {
-    padding: 106px var(--pad) 28px;
-  }
-  .heroLight .heroInner {
-    gap: 18px;
-  }
-  .heroLight .hindi {
-    font-size: 15px;
-    margin: 0 auto 8px;
+    padding: 98px var(--pad) 28px;
   }
   .heroPlatterStage {
-    width: min(86vw, 336px);
-    padding: 4px 10px 0;
+    width: min(90vw, 344px);
+    padding: 8px 12px 54px;
   }
   .heroThaliMain {
-    border-radius: 175px 175px 24px 24px;
+    border-radius: 190px 190px 26px 26px;
     box-shadow:
-      0 18px 36px rgba(66, 14, 20, 0.22),
+      0 18px 40px rgba(66, 14, 20, 0.22),
       0 0 0 4px #f7ecd5,
       0 0 0 6px rgba(173, 121, 36, 0.52);
   }
   .heroGem {
-    width: 66px;
+    width: 68px;
   }
   .gemA {
     left: -8px;
-    bottom: 84px;
+    bottom: 66px;
   }
   .gemB {
     right: -8px;
-    bottom: 100px;
+    bottom: 84px;
   }
   .platterSeals {
     top: 0;
@@ -4271,29 +4253,20 @@ header.paper.heroNav .outlineBtn:hover {
     left: 50%;
     bottom: 12px;
     transform: translateX(-50%);
-    width: 78%;
+    width: 76%;
   }
   .thaliCaption span {
     font-size: 9.5px;
   }
   .thaliCaption strong {
-    font-size: 16px;
-  }
-  .heroScrollInvite {
-    margin-top: 12px;
-    padding: 6px 14px 6px 8px;
-  }
-  .invitePulse {
-    width: 26px;
-    height: 26px;
+    font-size: 16.5px;
   }
   .heroLight h1 {
-    font-size: clamp(2.05rem, 9vw, 2.75rem);
-    margin-bottom: 8px;
+    font-size: clamp(2.1rem, 9.2vw, 3rem);
+    margin-bottom: 10px;
   }
   .heroLight .heroCopy p {
     font-size: 14.5px;
-    line-height: 1.5;
     margin-bottom: 14px;
   }
   .heroLight .actions {
@@ -4302,19 +4275,11 @@ header.paper.heroNav .outlineBtn:hover {
   .heroPrimaryBtn,
   .heroGhostBtn {
     min-height: 44px;
-    padding: 0 15px;
+    padding: 0 16px;
     font-size: 14px;
   }
-  .heroLight .heroPills {
-    margin-top: 12px;
-    gap: 6px;
-  }
-  .heroLight .heroPills span {
-    padding: 5px 11px;
-    font-size: 12px;
-  }
   .heroLight .heroTrust {
-    margin-top: 12px;
+    margin-top: 14px;
     padding-top: 10px;
     font-size: 12px;
     gap: 8px 12px;
@@ -4342,64 +4307,64 @@ header.paper.heroNav .outlineBtn:hover {
    & Horizontal Scroll Showcase, Cleaner & Bigger Hero Mithai Stage
    ========================================================================= */
 
-/* 1. Hero: balanced center gap + refined platter proportions */
+/* 1. Hero: tighter center gap + slightly larger mithai images */
 .heroLight .heroInner {
   max-width: 1460px;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(20px, 2.8vw, 44px);
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(16px, 2.2vw, 32px);
 }
 .heroHalo {
-  width: clamp(360px, 49vw, 740px);
-  height: clamp(360px, 49vw, 740px);
+  width: clamp(380px, 52vw, 790px);
+  height: clamp(380px, 52vw, 790px);
 }
 .heroArchLine {
-  width: clamp(330px, 43vw, 620px);
-  height: clamp(370px, 75%, 640px);
+  width: clamp(350px, 46vw, 660px);
+  height: clamp(390px, 78%, 680px);
 }
 .heroPlatterStage {
-  width: min(100%, 585px);
+  width: min(100%, 640px);
   margin: 0 auto;
-  padding: 16px 18px 64px;
+  padding: 16px 18px 66px;
 }
 .heroGem {
-  width: clamp(92px, 8.8vw, 124px);
+  width: clamp(102px, 10vw, 140px);
 }
 .gemA {
-  left: -18px;
-  bottom: 54px;
+  left: -22px;
+  bottom: 52px;
 }
 .gemB {
-  right: -18px;
-  bottom: 86px;
+  right: -22px;
+  bottom: 88px;
 }
 
 @media (max-width: 1023px) {
   .heroLight .heroInner {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 20px;
   }
   .heroPlatterStage {
-    width: min(88vw, 430px);
+    width: min(94vw, 480px);
     margin: 0 auto;
-    padding: 8px 12px 0;
+    padding: 10px 12px 58px;
   }
 }
 
 @media (max-width: 767px) {
   .heroPlatterStage {
-    width: min(84vw, 326px);
-    padding: 4px 8px 0;
+    width: min(92vw, 372px);
+    padding: 6px 10px 54px;
   }
   .heroGem {
-    width: 66px;
+    width: 78px;
   }
   .gemA {
-    left: -8px;
-    bottom: 84px;
+    left: -6px;
+    bottom: 64px;
   }
   .gemB {
-    right: -8px;
-    bottom: 100px;
+    right: -6px;
+    bottom: 86px;
   }
 }
 
@@ -4807,5 +4772,141 @@ header.paper.heroNav .outlineBtn:hover {
 @media (prefers-reduced-motion: reduce) {
   .tiles.tilesScroll {
     scroll-behavior: auto;
+  }
+}
+
+/* =========================================================================
+   Smooth First-Load Entrance Transition (GPU-only, zero CLS, non-JS safe)
+   ========================================================================= */
+@keyframes navSoftFade {
+  from {
+    opacity: 0.01;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pageSoftEnter {
+  from {
+    opacity: 0.01;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes heroBackdropBloom {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes heroPlatterArrive {
+  from {
+    opacity: 0.01;
+    translate: 0 22px;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes heroGemArrive {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.88;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes heroCopyArrive {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes heroInviteArrive {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  header.paper .navbar {
+    animation: navSoftFade 0.55s ease-out backwards;
+  }
+
+  main > :first-child:not(.heroLight):not(.pour) {
+    animation: pageSoftEnter 0.65s var(--ease) backwards;
+  }
+
+  .heroLight .heroBackdrop {
+    animation: heroBackdropBloom 1s var(--ease) backwards;
+  }
+
+  .heroLight .heroThaliMain {
+    animation: heroPlatterArrive 0.85s var(--ease) 0.05s backwards;
+  }
+
+  .heroLight .heroGem.gemA {
+    animation: heroGemArrive 0.72s var(--ease) 0.24s backwards;
+  }
+
+  .heroLight .heroGem.gemB {
+    animation: heroGemArrive 0.72s var(--ease) 0.34s backwards;
+  }
+
+  .heroLight .heroScrollInvite {
+    animation: heroInviteArrive 0.65s var(--ease) 0.44s backwards;
+  }
+
+  .heroLight .heroCopy .hindi {
+    animation: heroCopyArrive 0.62s var(--ease) 0.06s backwards;
+  }
+
+  .heroLight .heroCopy h1 {
+    animation: heroCopyArrive 0.7s var(--ease) 0.14s backwards;
+  }
+
+  .heroLight .heroCopy p {
+    animation: heroCopyArrive 0.68s var(--ease) 0.22s backwards;
+  }
+
+  .heroLight .heroCopy .actions {
+    animation: heroCopyArrive 0.66s var(--ease) 0.3s backwards;
+  }
+
+  .heroLight .heroCopy .heroPills {
+    animation: heroCopyArrive 0.64s var(--ease) 0.36s backwards;
+  }
+
+  .heroLight .heroCopy .heroTrust {
+    animation: heroCopyArrive 0.64s var(--ease) 0.42s backwards;
   }
 }
